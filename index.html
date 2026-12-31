@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#17070d" />
+  <title>For Sneha — My Queen ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Inter:wght@300;400;500;600&display=swap');
+
+    :root {
+      --bg: #10070b;
+      --wine: #3a0d1c;
+      --red: #b51e43;
+      --rose: #f28ba5;
+      --cream: #fff3e8;
+      --muted: #d5aeb9;
+      --gold: #e8c68c;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background: radial-gradient(ellipse at 50% 15%, #4a1025 0%, #210b15 38%, var(--bg) 78%);
+      font-family: Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image: radial-gradient(#ffd8e2 0.7px, transparent .7px);
+      background-size: 33px 33px;
+      z-index: 0;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .screen {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 48px 20px 70px;
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      animation: rise 1.2s ease both;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      font-size: .68rem;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-family: "Great Vibes", cursive;
+      font-weight: 400;
+      font-size: clamp(4rem, 13vw, 8.8rem);
+      line-height: .98;
+      color: #ffe1e8;
+      text-shadow: 0 0 35px #e83e704f;
+      margin: 20px 0 8px;
+    }
+
+    .hero p {
+      color: #e8cbd3;
+      line-height: 1.8;
+      max-width: 540px;
+      margin: 16px auto 28px;
+    }
+
+    .primary,
+    .secondary {
+      border: 1px solid #f5a6bb80;
+      border-radius: 999px;
+      padding: 14px 24px;
+      color: #fff5f6;
+      cursor: pointer;
+      transition: .25s ease;
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #c52b54, #7d1536);
+      box-shadow: 0 10px 35px #b51e4350;
+    }
+
+    .primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 40px #d83b665c;
+    }
+
+    .secondary {
+      background: #ffffff0b;
+    }
+
+    .secondary:hover {
+      background: #ffffff18;
+    }
+
+    .scroll-note {
+      margin-top: 38px;
+      color: #b98d9b;
+      font-size: .72rem;
+      letter-spacing: .12em;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -30px;
+      z-index: 0;
+      color: #f05b83;
+      opacity: .0;
+      pointer-events: none;
+      animation: floatUp linear forwards;
+      text-shadow: 0 0 18px #f05b83;
+    }
+
+    .section {
+      padding: 90px 20px;
+      max-width: 980px;
+      margin: auto;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .section-heading h2 {
+      font: 400 clamp(2.6rem, 7vw, 4.4rem)/1.1 "Great Vibes", cursive;
+      color: #ffdce5;
+      margin: 10px 0;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .letter-wrap {
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+    }
+
+    .envelope {
+      width: min(100%, 570px);
+      min-height: 310px;
+      position: relative;
+      cursor: pointer;
+      border: 1px solid #e98ca24d;
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #65152d, #320d1c 65%, #210913);
+      box-shadow: 0 25px 80px #0008, inset 0 1px #ffffff20;
+      transition: transform .6s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-5px) rotateX(2deg);
+    }
+
+    .envelope::before,
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .envelope::before {
+      background: linear-gradient(145deg, transparent 49.7%, #8d2341 50%, transparent 50.4%),
+        linear-gradient(215deg, transparent 49.7%, #7a1a37 50%, transparent 50.4%);
+      opacity: .75;
+    }
+
+    .envelope::after {
+      background: linear-gradient(180deg, #ffffff0b, transparent 45%);
+    }
+
+    .seal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 68px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: #fff0f3;
+      font-size: 1.5rem;
+      z-index: 2;
+      background: radial-gradient(circle at 35% 25%, #f17b9a, #8e1639 72%);
+      border: 2px solid #f6b0bf;
+      box-shadow: 0 5px 25px #0006;
+    }
+
+    .envelope-label {
+      position: absolute;
+      z-index: 2;
+      bottom: 27px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #f7d4dd;
+      font-size: .8rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .letter {
+      display: none;
+      width: min(100%, 720px);
+      padding: clamp(25px, 6vw, 55px);
+      color: #4b2630;
+      background: linear-gradient(135deg, #fff8ed, #f4dfd3);
+      border-radius: 5px;
+      box-shadow: 0 25px 75px #0008;
+      position: relative;
+      animation: letterIn .9s cubic-bezier(.2, .8, .2, 1) both;
+    }
+
+    .letter::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid #bd8c8270;
+      pointer-events: none;
+    }
+
+    .letter.open {
+      display: block;
+    }
+
+    .letter .to {
+      font: 2.2rem "Great Vibes", cursive;
+      color: #a3264a;
+    }
+
+    .letter h3 {
+      font: 600 clamp(1.6rem, 4vw, 2.2rem) "Cormorant Garamond", serif;
+      margin: 14px 0;
+    }
+
+    .letter p {
+      font: 500 1.08rem/1.9 "Cormorant Garamond", serif;
+    }
+
+    .signature {
+      font: 2rem "Great Vibes", cursive;
+      text-align: right;
+      color: #a3264a;
+      margin-top: 25px;
+    }
+
+    .memory-card {
+      border: 1px solid #e99ab42b;
+      background: linear-gradient(145deg, #ffffff0c, #ffffff04);
+      border-radius: 20px;
+      padding: clamp(25px, 5vw, 45px);
+      text-align: center;
+      box-shadow: 0 20px 60px #0003;
+    }
+
+    .memory-card .big-heart {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+
+    .memory-card p {
+      color: #ead0d7;
+      line-height: 1.95;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.35rem;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .promise {
+      border: 1px solid #e99ab42b;
+      background: #ffffff09;
+      border-radius: 15px;
+      padding: 22px;
+      color: #f2dce2;
+      line-height: 1.7;
+    }
+
+    .promise span {
+      display: block;
+      color: var(--gold);
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    .finale {
+      text-align: center;
+      padding: 110px 20px 120px;
+      overflow: hidden;
+    }
+
+    .finale h2 {
+      font: 400 clamp(3.5rem, 12vw, 7rem)/1.05 "Great Vibes", cursive;
+      color: #ffe0e8;
+      text-shadow: 0 0 35px #e83e7070;
+      margin: 15px 0;
+    }
+
+    .finale .name {
+      color: var(--gold);
+      font: 500 clamp(1.1rem, 4vw, 1.7rem) "Cormorant Garamond", serif;
+      letter-spacing: .16em;
+    }
+
+    .finale p {
+      color: #e9cbd4;
+      max-width: 600px;
+      margin: 20px auto;
+      line-height: 1.9;
+    }
+
+    .footer {
+      text-align: center;
+      color: #a77f8b;
+      font-size: .72rem;
+      padding: 0 20px 30px;
+      letter-spacing: .08em;
+    }
+
+    .music-control {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 5;
+      border-radius: 999px;
+      border: 1px solid #f4a5ba60;
+      color: #ffeaf0;
+      background: #2a0c19dd;
+      padding: 11px 15px;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .spark {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ffd5a1;
+      box-shadow: 0 0 12px 3px #ff8aa8;
+      animation: sparkle 2.4s ease-in-out infinite;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes letterIn {
+      from {
+        opacity: 0;
+        transform: translateY(25px) rotateX(-8deg) scale(.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(0deg) scale(.6);
+      }
+
+      12% {
+        opacity: .65;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(-110vh) rotate(35deg) scale(1.3);
+      }
+    }
+
+    @keyframes sparkle {
+
+      0%,
+      100% {
+        opacity: .15;
+        transform: scale(.6);
+      }
+
+      50% {
+        opacity: .9;
+        transform: scale(1.5);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .promise-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section {
+        padding: 70px 17px;
+      }
+
+      .letter p {
+        font-size: 1.02rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="screen">
+    <section class="hero" id="home">
+      <span class="spark" style="top:18%;left:18%"></span>
+      <span class="spark" style="top:27%;right:17%;animation-delay:.8s"></span>
+      <span class="spark" style="bottom:22%;left:28%;animation-delay:1.4s"></span>
+      <div class="hero-content">
+        <div class="eyebrow">A little something from my heart</div>
+        <h1>For My Patni Jii </h1>
+        <p>Mela Baccha, iss naye saal ki shuruaat par, main tumhare liye kuch kehna chahta hoon… kuch aisa jo sirf words
+          nahi, mere dil ka ek chhota sa hissa hai.</p>
+        <button class="primary" id="startBtn">Your surprise is waiting 💌</button>
+        <div class="scroll-note">MADE WITH LOVE · NEW YEAR 2027</div>
+      </div>
+    </section>
+
+    <section class="section" id="letterSection">
+      <div class="section-heading">
+        <div class="eyebrow">Just for you, My Love</div>
+        <h2>A letter from my heart</h2>
+        <p>Take a little moment… this one is only yours.</p>
+      </div>
+      <div class="letter-wrap">
+        <button class="envelope" id="envelope" aria-label="Open your love letter">
+          <span class="seal">❤</span>
+          <span class="envelope-label">Tap to open your letter</span>
+        </button>
+        <article class="letter" id="letter" aria-live="polite">
+          <div class="to">My Dearest Sneha (Sukoon 💖) ☺.</div>
+          <h3> Hamar Kareja 💖</h3>
+          <p>
+            Kabhi-kabhi sochta hoon ki tum meri life mein aayi, toh kitni saari ordinary si
+            cheezein bhi special lagne lagi. Tumhari ek smile, tumhari baatein, aur tumhara
+            bas hona… mere din ko beautiful bana deta hai.
+          </p>
+          <p>
+            Shayad main har baar perfect words mein express na kar paaun ki tum mere liye
+            kitni important ho, but ek baat hamesha yaad rakhna: tumhari khushi mere liye
+            bahut matter karti hai. Main chahta hoon ki tum apne har dream ko achieve karo,
+            har din khul kar muskurao, aur kabhi bhi khud ko akela mehsoos na karo.
+          </p>
+          <p>
+            Naye saal mein meri bas itni si wish hai — hum aur memories banayein, ek-doosre
+            ko aur achhe se samjhein, chhoti-chhoti baaton par hasein, aur life ke har
+            beautiful aur difficult moment mein ek-doosre ka saath dein.
+          </p>
+          <p>
+            Thank you meri life mein aane ke liye, mujhe itni saari khushiyan dene ke liye aur meri duniya ko itna
+            beautiful banane ke liye. Tum mere liye
+            sirf ek person nahi, ek bahut pyaara ehsaas ho. I hope 2027 tumhare liye
+            endless happiness, good health, success aur woh sab kuch laaye jo tumhara dil chahta hai.
+          </p>
+          <p>Bas ek promise hai meri jaan… waqt badlega, saal badlenge, situations badlengi, lekin tumhare liye mere dil
+            mein jo jagah hai, woh kabhi nahi badlegi.I don't want just another year with you, I want a lifetime of
+            beautiful years with you. ❤️ Happy New Year, My Love, My Happiness, My Forever Queen! 👑❤️</p>
+          <div class="signature">Always Yours ❤️</div>
+          <div class="signature">I Love You So Much Hamar Kareja ❤️😘 </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">A thought to keep</div>
+        <h2>My favourite kind of forever</h2>
+      </div>
+      <div class="memory-card">
+        <div class="big-heart">❤️</div>
+        <p>
+          Har love story mein kuch grand moments hote hain, lekin mere liye sabse precious
+          woh simple moments hain — bina kisi reason ke smile karna, random baatein karna,
+          ek doosre ko yaad karna, aur yeh feel hona ki duniya kitni bhi busy ho,
+          koi hai jo dil ke bahut kareeb hai.
+        </p>
+        <p>May we keep collecting these little moments, one beautiful day at a time.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-heading">
+        <div class="eyebrow">A few promises for 2027</div>
+        <h2>From me, to you</h2>
+      </div>
+      <div class="promise-grid">
+        <div class="promise"><span>01 · 🤍</span>Tumhari baat dhyaan se sunne aur tumhe samajhne ki koshish karunga.
+        </div>
+        <div class="promise"><span>02 · 🌷</span>Tumhari achievements par tumse bhi zyada khush hone ki koshish karunga.
+        </div>
+        <div class="promise"><span>03 · ✨</span>Humari chhoti-chhoti khushiyon ko special banaunga.</div>
+        <div class="promise"><span>04 · ❤️</span>Respect, honesty aur care ko hamesha humare bond ka hissa rakhunga.
+        </div>
+      </div>
+    </section>
+
+    <section class="finale" id="finale">
+      <div class="eyebrow">A new chapter begins</div>
+      <div class="name">SNEHA · MY QUEEN</div>
+      <h2>Happy New Year<br>2027!</h2>
+      <p>
+        Mujhe nahi pata 2027 humare liye kya-kya lekar aayega, lekin meri wish hai ki
+        tumhari life pyaar, sukoon, success aur countless smiles se bhari rahe.
+
+      </p>
+      <h2 style="font-size:clamp(2.5rem,8vw,4rem)">I Love You So Much My Queen ❤️</h2>
+      <button class="secondary" id="replayBtn">Read my letter again ↺</button>
+    </section>
+    <div class="footer">CRAFTED WITH LOVE · JUST FOR SNEHA · 2027</div>
+  </main>
+
+  <button class="music-control" id="musicBtn" aria-pressed="false">♫ Play soft melody</button>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const envelope = document.getElementById('envelope');
+    const letter = document.getElementById('letter');
+    const letterSection = document.getElementById('letterSection');
+    const replayBtn = document.getElementById('replayBtn');
+    const musicBtn = document.getElementById('musicBtn');
+
+    startBtn.addEventListener('click', () => {
+      letterSection.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => envelope.focus(), 500);
+    });
+
+    envelope.addEventListener('click', () => {
+      envelope.classList.add('hidden');
+      letter.classList.add('open');
+      letter.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      burstHearts(18);
+    });
+
+    replayBtn.addEventListener('click', () => {
+      letter.classList.remove('open');
+      envelope.classList.remove('hidden');
+      letterSection.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    function floatingHeart() {
+      const heart = document.createElement('span');
+      heart.className = 'heart';
+      heart.textContent = Math.random() > .5 ? '❤' : '♡';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (12 + Math.random() * 22) + 'px';
+      heart.style.animationDuration = (7 + Math.random() * 7) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 14500);
+    }
+    setInterval(floatingHeart, 850);
+
+    function burstHearts(count) {
+      for (let i = 0; i < count; i++) setTimeout(floatingHeart, i * 90);
+    }
+
+    // Original gentle Web Audio melody; starts only after the visitor taps Play.
+    let audioContext = null, melodyTimer = null, melodyOn = false, noteIndex = 0;
+    const notes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+    function playNote(freq, time, duration = 1.5) {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      filter.type = 'lowpass';
+      filter.frequency.value = 900;
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.exponentialRampToValueAtTime(0.045, time + 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+      osc.connect(filter); filter.connect(gain); gain.connect(audioContext.destination);
+      osc.start(time); osc.stop(time + duration + 0.05);
+    }
+    function startMelody() {
+      if (!audioContext) audioContext = new (window.AudioContext || window.webkitAudioContext)();
+      audioContext.resume();
+      melodyOn = true;
+      musicBtn.textContent = '♫ Pause melody';
+      musicBtn.setAttribute('aria-pressed', 'true');
+      const playSequence = () => {
+        const now = audioContext.currentTime;
+        playNote(notes[noteIndex % notes.length], now, 1.8);
+        if (noteIndex % 2 === 0) playNote(notes[(noteIndex + 2) % notes.length] / 2, now, 2.2);
+        noteIndex++;
+      };
+      playSequence();
+      melodyTimer = setInterval(playSequence, 1700);
+    }
+    function stopMelody() {
+      melodyOn = false;
+      clearInterval(melodyTimer);
+      musicBtn.textContent = '♫ Play soft melody';
+      musicBtn.setAttribute('aria-pressed', 'false');
+    }
+    musicBtn.addEventListener('click', () => {
+      if (melodyOn) stopMelody(); else startMelody();
+    });
+  </script>
+</body>
+
+</html>
